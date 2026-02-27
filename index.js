@@ -2,7 +2,9 @@ const express = require("express");
 const methodOverride = require("method-override");
 
 require("dotenv").config();
-require("node:dns/promises").setServers(["1.1.1.1", "8.8.8.8"]);
+if (process.env.NODE_ENV !== "production") {
+  require("node:dns/promises").setServers(["1.1.1.1", "8.8.8.8"]);
+}
 
 const bodyParser = require("body-parser");
 
