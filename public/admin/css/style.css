@@ -1,0 +1,88 @@
+/* Header  */
+header.header {
+  background-color: #f8f9fa;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+header.header .inner-logo img {
+  max-width: 100px;
+  margin-left: 2rem;
+}
+/* End Header */
+
+/* Body */
+.body {
+  display: flex;
+  height: 100vh;
+}
+
+.sider {
+  width: 180px;
+  height: calc(100vh - 100px);
+  background-color: #e4e8ec;
+  padding: 1rem;
+  position: fixed;
+}
+
+.sider ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sider ul li a {
+  color: #288eb9;
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+  border-bottom: 1px solid #288eb9;
+}
+
+.main-content {
+  margin: 3rem;
+  position: relative;
+  left: 150px;
+  width: calc(100% - 180px);
+}
+/* End Body */
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  margin-top: 20px;
+  color: #666;
+}
+/* End Footer */
+
+/* Express Flash */
+.flashExpress {
+  width: 85%;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.closeBtn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  line-height: 30px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.hidden {
+  display: none;
+}
+/* End Express Flash */

@@ -1,0 +1,19 @@
+extends ../../layouts/default.pug 
+include ../../mixins/box-head.pug
+block main
+  .container 
+    .row 
+      .col-12 
+        +box-head("Product Page")
+    .row
+      each item in products
+        .col-4.mb-3 
+          .product-item 
+            .inner-image 
+              img(src=item.thumbnail, alt=item.title)
+            .inner-content
+              h3.inner-title #{item.title}
+              .inner-meta
+                .inner-priceNew #{item.priceNew}$ 
+                .inner-price #{item.price}$
+                .inner-discount #{item.discountPercentage}%

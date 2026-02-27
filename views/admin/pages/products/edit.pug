@@ -1,0 +1,95 @@
+extends ../../layouts/default.pug 
+
+block main 
+  h1(class="mb-4") Edit Product Page
+
+  form(
+    action=`${prefixAdmin}/products/edit/`
+    id="form-edit-product"
+    method="POST"
+    enctype="multipart/form-data"
+  )
+    div(class="form-group")
+      label(for="title") Title
+      input(
+        type="text"
+        class="form-control"
+        id="title"
+        name="title"
+        required
+        value=product.title
+      )
+    div(class="form-group")
+      label(for="desc") Description 
+      textarea(
+        class="form-control"
+        id="desc"
+        name="desc"
+        rows="3"
+        placeholder="Enter product description"
+      ) #{product.quantity}
+    div(class="form-group")
+      label(for="price") Price 
+      input(
+        type="number"
+        class="form-control"
+        id="price"
+        name="price"
+        placeholder="Enter product price"
+        required
+      )
+    div(class="form-group")
+      label(for="discount") Discount 
+      input(
+        type="number"
+        class="form-control"
+        id="discount"
+        name="discountPercentage"
+        placeholder="Enter product discount"
+      )
+    div(class="form-group")
+      label(for="stock") Stock
+      input(
+        type="number"
+        class="form-control"
+        id="stock"
+        name="stock"
+        placeholder="Enter product stock quantity"
+      )
+    div(class="form-group" upload-image)
+      label(for="thumbnail") Upload image
+      input(
+        type="file"
+        class="form-control-file"
+        id="thumbnail"
+        name="thumbnail"
+        placeholder="Upload your image here"
+        accept="image/*"
+        upload-image-input
+      )
+      img(
+        src=""
+        upload-image-preview
+      )
+    div(class="form-group form-check form-check-inline")
+      label(for="statusActive" class="form-check-label") Active 
+      input(
+        type="checkbox"
+        id="statusActive"
+        name="status"
+        value="active"
+        class="form-check-input"
+      )
+    div(class="form-group form-check form-check-inline")
+      label(for="statusInactive" class="form-check-label") Inactive 
+      input(
+        type="checkbox"
+        id="statusInactive"
+        name="status"
+        value="inactive"
+        class="form-check-input"
+      )
+    div(class="form-group mt-3")
+      button(type="submit" class="btn btn-primary") Create Product
+
+  script(src="/admin/js/product.js")
