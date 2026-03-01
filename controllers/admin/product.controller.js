@@ -34,8 +34,15 @@ module.exports.index = async (req, res) => {
       countProduct,
     );
     // Sort
+    let sort = {};
+    if (req.query.sortKey && req.query.sortValue) {
+      sort[req.query.sortKey] = req.query.sortValue;
+    } else {
+      sort.position = "desc";
+    }
 
     const products = await Products.find(find)
+      .sort(sort)
       .limit(objectPagination.limitItems)
       .skip(objectPagination.skip);
     res.render("admin/pages/products/index", {
