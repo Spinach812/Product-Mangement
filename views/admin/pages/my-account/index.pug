@@ -1,0 +1,36 @@
+extends ../../layouts/default.pug 
+include ../../mixins/expressFlash
+
+block main 
+  +flashSucces(messages.success)
+  +flashError(messages.error)
+
+  h1(class="mb-4") Personal Profile
+
+  if (user.avatar)
+    img(src=user.avatar, alt="Avatar", class="rounded-circle mb-3", width="150")
+  else 
+    img(src="/admin/images/avatar.png", alt="Default Avatar", class="rounded-circle mb-3", width="150")
+
+  if (user.fullName)
+    p
+      strong Name: 
+      | #{user.fullName}
+  if (user.email)
+    p
+      strong Email: 
+      | #{user.email}
+  if (user.phone)
+    p
+      strong Phone: 
+      | #{user.phone}
+  p 
+    span Status 
+    span 
+      <b>#{user.status == "active" ? "active" : "Inactive"}</b>
+
+  if (role.title)
+    p
+      strong Role: 
+      | #{role.title}
+  a(href=`${prefixAdmin}/my-account/edit` class="btn btn-primary mt-3") Edit Profile

@@ -1,4 +1,5 @@
 const Products = require("../../models/product.model");
+const Accounts = require("../../models/account.model");
 
 const filterStatusHelper = require("../../helpers/filterStatus");
 const searchBarHelper = require("../../helpers/searchBar");
@@ -45,6 +46,17 @@ module.exports.index = async (req, res) => {
       .sort(sort)
       .limit(objectPagination.limitItems)
       .skip(objectPagination.skip);
+
+    for (const product of products) {
+      const user = await Accounts.findOne({
+        _id: product.createdBy.account_id,
+      });
+
+      if (user) {
+        product.accountFullName = user.fullName;
+      }
+    }
+
     res.render("admin/pages/products/index", {
       pageTitle: "Product Page",
       products: products,
@@ -90,7 +102,16 @@ module.exports.changeMulti = async (req, res) => {
 module.exports.deleteItem = async (req, res) => {
   const id = req.params.id;
 
-  await Product.updateOne({ _id: id }, { deleted: true });
+  await Products.updateOne(
+    { _id: id },
+    {
+      deleted: true,
+      deletedBy: {
+        account_id: res.locals.user.id,
+        deletedAt: new Date(),
+      },
+    },
+  );
   req.flash("info", "Update successfull");
   const redirectPath = req.get("Referrer");
   res.redirect(redirectPath);
@@ -110,6 +131,10 @@ module.exports.createProduct = async (req, res) => {
   if (req.file) {
     req.body.thumbnail = `/uploads/${req.file.filename}`;
   }
+
+  req.body.createdBy = {
+    account_id: res.locals.user.id,
+  };
 
   const product = new Products(req.body);
   await product.save();

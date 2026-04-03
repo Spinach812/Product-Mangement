@@ -1,0 +1,23 @@
+extends ../../layouts/default.pug 
+include ../../mixins/box-head.pug 
+
+block main 
+  .container.my-3 
+    .row 
+      .col-12 
+        +box-head("Room Chat List")
+
+    .row  
+      each room in listRoomChat 
+        div(class="box-room")
+          img(
+            src=""
+            alt=room.title 
+          )
+        div(class="inner-info")
+          div(class="inner-name") #{room.title} 
+          div(class="inner-button")
+            a(
+              href=`/chat/${room.id}`
+              class="btn btn-sm btn-primary mr-1 "
+            ) Message

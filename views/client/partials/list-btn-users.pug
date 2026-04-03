@@ -1,0 +1,23 @@
+.row 
+  .col-12 
+    a(
+      class="btn btn-primary m-1"
+      href="/users/not-friend"
+    ) User List 
+    a(
+      class="btn btn-primary m-1"
+      href="/users/friends"
+    ) Friend List 
+    a(
+      class="btn btn-primary m-1"
+      href="/users/request"
+    ) Friend Request Sent
+    a(
+      class="btn btn-primary m-1"
+      href="/users/accept"
+    ) 
+      | Friend Request
+      span(
+        class="badge bg-light"
+        badge-users-accept=user.id
+      ) #{user.acceptFriends.length}

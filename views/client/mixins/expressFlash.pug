@@ -1,0 +1,21 @@
+mixin flashSuccess(message)
+  - if (message)
+    .row.justify-content-end
+      .col-6
+        div(
+          class="alert alert-success flashExpress text-center" notification-set
+        ) #{message}
+          span(
+            class="closeBtn"
+          ) x
+
+mixin flashError(message)
+  - if (message)
+    .row.justify-content-end
+      .col-6
+        div(
+          class="alert alert-danger text-center flashExpress" notification-set
+        ) #{message}
+          span(
+            class="closeBtn"
+          ) x

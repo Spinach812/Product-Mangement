@@ -2,5 +2,20 @@
   ul 
     li 
       a(href=`${prefixAdmin}/dashboard`) DashBoard 
-    li
-      a(href=`${prefixAdmin}/products`) Product 
+    if (role.permissions.includes("products-category_view"))
+      li
+        a(href=`${prefixAdmin}/products`) Product 
+    if (role.permissions.includes("products_views"))
+      li
+        a(href=`${prefixAdmin}/categories`) Categories 
+    if (role.permissions.includes("roles_views"))
+      li 
+        a(href=`${prefixAdmin}/roles`) Authorization
+    if (role.permissions.includes("permissions_views"))
+      li  
+        a(href=`${prefixAdmin}/roles/permissions`) Permission
+    if (role.permissions.includes("accounts_views"))
+      li 
+        a(href=`${prefixAdmin}/accounts`) Account List
+    li  
+      a(href=`${prefixAdmin}/settings/general`) Setting

@@ -2,3 +2,54 @@ extends ../../layouts/default.pug
 
 block main
   h1 DashBoard Page
+
+  .row.mt-4 
+    .col-12 
+      .card.mb-4 
+        .card-header Account Information 
+        .card-body 
+          if(user.avatar)
+            img(
+              src=user.avatar 
+              style="height: 100px; margin-bottom: 15px"
+            )
+          if(user.fullName)
+            p Full Name: <b>#{user.fullName}</b>
+          if(user.email)
+            p Email: <b>#{user.email}</b>
+          if(user.phone)
+            p Phone: <b>#{user.phone}</b>
+          if(user.role)
+            p Role: <b>#{user.role}</b>
+    
+    .col-6 
+      .card.mb-4 
+        .card-header Product Category 
+        .card-body 
+          p Quantity: <b>5</b>
+          p Active: <b>5</b>
+          p Inactive: <b>5</b>
+
+    .col-6 
+      .card.mb-4 
+        .card-header Product 
+        .card-body 
+          p Quantity: <b>5</b>
+          p Active: <b>5</b>
+          p Inactive: <b>5</b>
+
+    .col-6 
+      .card.mb-4 
+        .card-header Admin Account
+        .card-body 
+          p Quantity: <b>5</b>
+          p Active: <b>5</b>
+          p Inactive: <b>5</b>
+
+    .col-6 
+      .card.mb-4 
+        .card-header Client account 
+        .card-body 
+          p Quantity: <b>5</b>
+          p Active: <b>5</b>
+          p Inactive: <b>5</b>

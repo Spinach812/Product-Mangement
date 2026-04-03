@@ -4,7 +4,7 @@ header.header
       .col-3
         .inner-logo
           a(href="/")
-            img(src="/images/logo.svg", alt="Logo")
+            img(src=(settingGeneral ? settingGeneral.logo : ""), alt="Logo")
       .col-9
         .inner-menu 
           ul
@@ -12,3 +12,19 @@ header.header
               a(href="/") Home
             li
               a(href="/products") Products
+            li      
+              a(href="/checkout") Checkout
+            if (user)
+              li 
+                a(href="/users/friend") Friends
+              li 
+                a(href="/room-chat") Room Chat
+              li 
+                a(href="/user/info") #{user.fullName}
+              li
+                a(href="/user/logout") Log Out
+            else 
+              li 
+                a(href="/user/register") Register
+              li 
+                a(href="/user/login") Log in

@@ -161,4 +161,23 @@ if (sort) {
 
     window.location.href = url.href;
   });
+
+  // Delete Sort
+  const deleteSort = sort.querySelector("[sort-clear]");
+  deleteSort.addEventListener("click", () => {
+    url.searchParams.delete("sortKey");
+    url.searchParams.delete("sortValue");
+  });
+
+  // Adding Selected
+  const sortKey = url.searchParams.get("sortKey");
+  const sortValue = url.searchParams.get("sortValue");
+
+  if (sortKey && sortValue) {
+    const stringSort = `${sortKey}-${sortValue}`;
+    const optionSelected = sortSelect.querySelector(
+      `option[value=${stringSort}]`,
+    );
+    optionSelected.selected = true;
+  }
 }

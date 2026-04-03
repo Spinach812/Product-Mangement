@@ -15,6 +15,26 @@ const productSchema = new mongoose.Schema(
       default: false,
     },
     slug: { type: String, slug: "title" },
+    createdBy: {
+      account_id: String,
+      createdAt: {
+        type: Date,
+        default: Date.now(),
+      },
+    },
+    deletedBy: {
+      account_id: String,
+      deletedAt: {
+        type: Date,
+        default: null,
+      },
+    },
+    updatedBy: [
+      {
+        account_id: String,
+        updatedAt: Date,
+      },
+    ],
   },
   {
     timestamps: true,

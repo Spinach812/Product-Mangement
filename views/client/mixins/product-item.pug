@@ -1,0 +1,8 @@
+mixin product-item(item)
+  .product-item
+    a(href=`/products/${item.slug}`)
+      .product-image
+        img(src=item.image, alt=item.title)
+      .product-info
+        h3.product-title #{item.title}
+        p.product-price $#{item.price}
